@@ -153,6 +153,93 @@ meson setup build \
   -Dmanpage-build=disabled \
   -Dhtml-build=disabled -Dlibmpv=true 
 
+#########################################  TEST ###############################################
+
+./configure \
+  --prefix=/usr \
+  --libdir=/usr/lib/aarch64-linux-gnu \
+  --incdir=/usr/include/aarch64-linux-gnu \
+  --extra-version=ultra-pi5 \
+  --arch=aarch64 \
+  --target-os=linux \
+  --cpu=cortex-a76 \
+  --extra-cflags="-mcpu=cortex-a76+crypto -O3 -fomit-frame-pointer -pipe -fno-semantic-interposition" \
+  --extra-ldflags="-Wl,-O3 -Wl,--hash-style=gnu -Wl,--as-needed" \
+  --enable-shared \
+  --disable-static \
+  --disable-debug \
+  --enable-stripping \
+  --enable-hardcoded-tables \
+  --enable-pic \
+  --enable-pthreads \
+  --enable-gpl \
+  --enable-version3 \
+  --enable-nonfree \
+  --enable-lto \
+  --enable-neon \
+  --enable-asm \
+  --enable-inline-asm \
+  --enable-runtime-cpudetect \
+  --disable-doc \
+  --disable-htmlpages \
+  --disable-manpages \
+  --disable-podpages \
+  --disable-txtpages \
+  --disable-everything \
+  --disable-hwaccels \
+  --disable-encoders \
+  --disable-indevs \
+  --disable-outdevs \
+  --enable-ffmpeg \
+  --enable-ffprobe \
+  --disable-ffplay \
+  --disable-sdl2 \
+  --enable-avcodec \
+  --enable-avformat \
+  --enable-avfilter \
+  --enable-swresample \
+  --enable-swscale \
+  --enable-avdevice \
+  --enable-network \
+  --enable-gnutls \
+  --enable-gcrypt \
+  --enable-libxml2 \
+  --enable-libdrm \
+  --enable-libudev \
+  --enable-epoxy \
+  --enable-opengl \
+  --enable-vulkan \
+  --enable-libshaderc \
+  --enable-libplacebo \
+  --enable-v4l2-request \
+  --enable-hwaccel=hevc_v4l2request \
+  --enable-libdav1d \
+  --enable-libdvdnav \
+  --enable-libdvdread \
+  --enable-libass \
+  --enable-libfreetype \
+  --enable-libharfbuzz \
+  --enable-libfribidi \
+  --enable-libfdk-aac \
+  --enable-libmp3lame \
+  --enable-libopus \
+  --enable-libsoxr \
+  --enable-librubberband \
+  --enable-ladspa \
+  --enable-lv2 \
+  --enable-libsrt \
+  --enable-alsa \
+  --enable-libjack \
+  --enable-libpipewire \
+  --enable-decoder='hevc_v4l2request,libdav1d,h264,hevc,vp8,vp9,av1,mpeg1video,mpeg2video,mpeg4,mjpeg,vc1,h263,h263p,png,apng,webp,jpeg2000,jpegls,prores,wrapped_avframe,rawvideo,libfdk_aac,aac,ac3,eac3,dts,truehd,mlp,mp3,mpegaudio,flac,vorbis,opus,wavpack,ape,alac,pcm_bluray,pcm_dvd,pcm_f16le,pcm_f24le,pcm_f32be,pcm_f32le,pcm_f64be,pcm_f64le,pcm_lxf,pcm_mulaw,pcm_alaw,pcm_s16be,pcm_s16be_planar,pcm_s16le,pcm_s16le_planar,pcm_s24be,pcm_s24daud,pcm_s24le,pcm_s24le_planar,pcm_s32be,pcm_s32le,pcm_s32le_planar,pcm_s64be,pcm_s64le,pcm_s8,pcm_s8_planar,pcm_u16be,pcm_u16le,pcm_u24be,pcm_u24le,pcm_u32be,pcm_u32le,pcm_u8,ass,srt,subrip,ssa,mov_text,dvdsub,dvbsub,pgssub,webvtt' \
+  --enable-parser='h264,hevc,vp8,vp9,av1,mpegvideo,mpeg4video,mjpeg,vc1,h263,aac,aac_latm,ac3,dca,mpegaudio,vorbis,opus,flac,png,webp,jpeg2000,dvd_nav' \
+  --enable-demuxer='matroska,mov,mp4,mpegts,mpegps,mpegvideo,flv,avi,asf,asf_o,ogg,webm_dash_manifest,hls,dash,rtp,rtsp,sdp,srt,h264,hevc,av1,mjpeg,rawvideo,yuv4mpegpipe,aac,ac3,eac3,dts,dtshd,truehd,mp3,flac,wav,aiff,caf,ogg,opus,ape,wavpack,dvdvideo,dvbsub,vobsub,ass,srt,webvtt,image2,image2pipe,concat,pipe,null' \
+  --enable-muxer='matroska,mp4,mov,mpegts,null,rawvideo,yuv4mpegpipe,pcm_s16le,wav' \
+  --enable-protocol='file,pipe,fd,tcp,udp,rtp,rtsp,http,https,tls,rtmp,rtmpe,rtmps,rtmpt,hls,dash,libsrt,unix,cache,crypto,concat,subfile' \
+  --enable-bsf='aac_adtstoasc,av1_frame_merge,av1_frame_split,av1_metadata,dca_core,extract_extradata,h264_metadata,h264_mp4toannexb,hevc_metadata,hevc_mp4toannexb,mjpeg2jpeg,mpeg2_metadata,mpeg4_unpack_bframes,null,opus_metadata,pcm_rechunk,truehd_core,vp9_metadata,vp9_superframe' \
+  --enable-filter='format,copy,acopy,null,anull,nullsrc,anullsrc,nullsink,anullsink,hwmap,hwupload,hwdownload,libplacebo,vulkan,scale_vulkan,bwdif_vulkan,scale,yadif,bwdif,crop,pad,overlay,drawtext,fps,setpts,settb,setdar,colorspace,colormatrix,colorlevels,tonemap,aresample,aformat,volume,loudnorm,equalizer,bass,treble,firequalizer,atempo,adelay,silenceremove,rubberband,ladspa,lv2,afifo,asplit,amix,pan,channelmap,channelsplit,surround,stereowiden,extrastereo,concat,aconcat,realtime,latency'
+
+
 
 
 ninja -C build -j4
