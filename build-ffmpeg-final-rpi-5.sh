@@ -163,8 +163,9 @@ meson setup build \
   --arch=aarch64 \
   --target-os=linux \
   --cpu=cortex-a76 \
-  --extra-cflags="-mcpu=cortex-a76+crypto -O3 -fomit-frame-pointer -pipe -fno-semantic-interposition" \
-  --extra-ldflags="-Wl,-O3 -Wl,--hash-style=gnu -Wl,--as-needed" \
+  --extra-cflags="-mcpu=cortex-a76+crypto -O3 -flto=auto -fomit-frame-pointer -pipe -fno-semantic-interposition" \
+  --extra-ldflags="-flto=auto -Wl,-O3 -Wl,--hash-style=gnu -Wl,--as-needed" \
+
   --enable-shared \
   --disable-static \
   --disable-debug \
