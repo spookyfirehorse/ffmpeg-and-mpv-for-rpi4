@@ -1,3 +1,4 @@
+uname -r; ps -eLo pid,cls,rtprio,ni,comm | grep -E "pipewire|wireplumber"; pw-top -b -n 2 | tail -n 15
 
 
 
