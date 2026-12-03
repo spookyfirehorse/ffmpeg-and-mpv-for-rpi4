@@ -128,7 +128,7 @@ meson setup build \
   --target-os=linux \
   --cpu=cortex-a72 \
   --extra-cflags="-mcpu=cortex-a72 -O3 -flto=auto -fomit-frame-pointer -pipe -fno-semantic-interposition" \
-  --extra-ldflags="-flto=auto -Wl,-O3 -Wl,--hash-style=gnu -Wl,--as-needed" \
+  --extra-ldflags="-flto=auto -Wl,-O3 -Wl,--hash-style=gnu -Wl,--as-needed -latomic" \
   --enable-shared \
   --disable-static \
   --disable-debug \
