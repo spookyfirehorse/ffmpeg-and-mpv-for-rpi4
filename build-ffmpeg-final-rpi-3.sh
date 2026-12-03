@@ -191,12 +191,12 @@ chmod +x bin/build-ffmpeg-final-rpi-3.sh
   --disable-hardcoded-tables --enable-pic --enable-pthreads \
   --enable-gpl --enable-version3 --disable-nonfree --enable-lto \
   --enable-avcodec --enable-avformat --enable-avfilter --enable-swresample --enable-swscale --enable-avdevice \
-  --enable-libxml2 --enable-v4l2-m2m  --enable-libdrm --enable-epoxy --enable-libudev \
+  --enable-libxml2 --enable-v4l2-m2m --enable-libdrm --enable-epoxy --enable-libudev \
   --enable-opengl --disable-vulkan --disable-libshaderc --disable-libplacebo \
   --enable-libass --enable-libopus --enable-libsoxr --enable-libfreetype --enable-libharfbuzz --enable-libfribidi \
   --disable-ladspa --disable-lv2 --disable-librubberband --enable-alsa --disable-libpulse --enable-libjack \
   --enable-network --enable-gnutls --enable-asm --enable-inline-asm --enable-neon --enable-runtime-cpudetect \
-  --enable-protocol='pipe,file,fd,tcp,udp,rtp,rtsp,tls,rtmp,hls,dash,srt,unix,cache,crypto,concat' \
+  --enable-protocol='http,https,pipe,file,fd,tcp,udp,rtp,rtsp,tls,rtmp,hls,dash,srt,unix,cache,crypto,concat' \
   --enable-bsf='h264_metadata,h264_mp4toannexb,mpeg4_unpack_bframes,aac_adtstoasc,opus_metadata,extract_extradata,null' \
   --enable-filter='silenceremove,atempo,firequalizer,realtime,latency,deinterlace_v4l2m2m,scale_v4l2m2m,format,scale,fps,setdar,settb,setpts,asettb,asetpts,concat,aresample,aformat,volume,loudnorm,equalizer,bass,treble,crystalizer,afade' \
   --enable-decoder='jpeg2000,ape,apng,mjpegb,mjpeg,png,h263_v4l2m2m,h264_v4l2m2m,mpeg4_v4l2m2m,h264,opus,aac,ac3,eac3,mpegaudio,flac,vorbis,ass,srt,pcm_s16le,pcm_s24le,pcm_s32le,rawvideo,adpcm_ms,adpcm_ima_wav' \
