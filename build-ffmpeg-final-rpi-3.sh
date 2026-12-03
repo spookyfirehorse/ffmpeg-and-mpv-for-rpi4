@@ -189,13 +189,13 @@ chmod +x bin/build-ffmpeg-final-rpi-3.sh
   --enable-shared --disable-static \
   --disable-debug --enable-stripping \
   --disable-hardcoded-tables --enable-pic --enable-pthreads \
-  --enable-gpl --enable-version3 --disable-nonfree --enable-lto \
+  --enable-gpl --disable-version3 --disable-nonfree --enable-lto \
   --enable-avcodec --enable-avformat --enable-avfilter --enable-swresample --enable-swscale --enable-avdevice \
   --enable-libxml2 --enable-v4l2-m2m  --enable-libdrm --enable-epoxy --enable-libudev \
   --enable-opengl --disable-vulkan --disable-libshaderc --disable-libplacebo \
   --enable-libass --enable-libopus --enable-libsoxr --enable-libfreetype --enable-libharfbuzz --enable-libfribidi \
-  --enable-ladspa --enable-lv2 --enable-librubberband --enable-alsa --disable-libpulse --enable-libjack \
-  --enable-network --enable-gnutls --enable-gcrypt --enable-asm --enable-inline-asm --enable-neon --enable-runtime-cpudetect \
+  --disable-ladspa --disable-lv2 --enable-librubberband --enable-alsa --disable-libpulse --enable-libjack \
+  --enable-network --enable-gnutls --enable-asm --enable-inline-asm --enable-neon --enable-runtime-cpudetect \
   --enable-protocol='pipe,file,fd,tcp,udp,rtp,rtsp,tls,rtmp,hls,dash,srt,unix,cache,crypto,concat' \
   --enable-bsf='mpeg2_metadata,hevc_metadata,h264_metadata,h264_mp4toannexb,hevc_mp4toannexb,mpeg4_unpack_bframes,aac_adtstoasc,opus_metadata,extract_extradata,null' \
   --enable-filter='silenceremove,atempo,firequalizer,realtime,latency,deinterlace_v4l2m2m,scale_v4l2m2m,format,scale,fps,setdar,settb,setpts,asettb,asetpts,concat,aresample,aformat,volume,loudnorm,equalizer,bass,treble,crystalizer,ladspa,lv2,rubberband,afade' \
@@ -206,7 +206,7 @@ chmod +x bin/build-ffmpeg-final-rpi-3.sh
   --enable-parser='jpeg2000,png,ac3,eac3,h264,hevc,mjpeg,mpegvideo,mpeg4video,mpegaudio,aac,opus,flac,vorbis,h263' \
   --enable-indev='v4l2,alsa,jack,lavfi' \
   --enable-outdev='v4l2,alsa,jack,opengl' \
-  --enable-xlib \
+  --disable-xlib \
   --disable-doc --disable-htmlpages --disable-manpages --disable-podpages --disable-txtpages \
   --disable-sdl2 --disable-sndio --disable-libx264 --disable-libx265 --disable-indev=pulse,oss --disable-outdev=sdl,pulse,xv,oss \
   --disable-amf --disable-vdpau --disable-vaapi --disable-cuda-llvm --disable-ffnvcodec --disable-cuvid --disable-nvenc --disable-nvdec --disable-libnpp --disable-cuda --disable-cuda-nvcc --disable-omx --disable-omx-rpi --disable-mmal
