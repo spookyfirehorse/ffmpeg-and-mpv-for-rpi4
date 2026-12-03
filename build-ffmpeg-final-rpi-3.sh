@@ -187,7 +187,7 @@ chmod +x bin/build-ffmpeg-final-rpi-3.sh
   --disable-hwaccels \
   --enable-ffmpeg --enable-ffprobe --disable-ffplay \
   --enable-shared --disable-static \
-  --disable-debug --enable-stripping --enable-libsrt\
+  --disable-debug --enable-stripping --enable-libsrt \
   --disable-hardcoded-tables --enable-pic --enable-pthreads \
   --enable-gpl --enable-version3 --disable-nonfree --enable-lto \
   --enable-avcodec --enable-avformat --enable-avfilter --enable-swresample --enable-swscale --enable-avdevice \
