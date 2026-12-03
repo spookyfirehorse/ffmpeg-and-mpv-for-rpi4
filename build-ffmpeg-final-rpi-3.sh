@@ -171,7 +171,7 @@ chmod +x bin/build-ffmpeg-final-rpi-3.sh
 
 
 
-########################################################v  TEST ######################################################
+########################################################v  TEST BEST ######################################################
 
 
 
@@ -210,3 +210,12 @@ chmod +x bin/build-ffmpeg-final-rpi-3.sh
   --disable-doc --disable-htmlpages --disable-manpages --disable-podpages --disable-txtpages \
   --disable-sdl2 --disable-sndio --disable-libx264 --disable-libx265 --disable-indev=pulse,oss --disable-outdev=sdl,pulse,xv,oss \
   --disable-amf --disable-vdpau --disable-vaapi --disable-cuda-llvm --disable-ffnvcodec --disable-cuvid --disable-nvenc --disable-nvdec --disable-libnpp --disable-cuda --disable-cuda-nvcc --disable-omx --disable-omx-rpi --disable-mmal
+
+
+
+TMPDIR=/home/spook/tmp make -j2
+
+sudo make install
+
+
+
