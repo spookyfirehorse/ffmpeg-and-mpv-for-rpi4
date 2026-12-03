@@ -194,7 +194,7 @@ chmod +x bin/build-ffmpeg-final-rpi-3.sh
   --enable-libxml2 --enable-v4l2-m2m  --enable-libdrm --enable-epoxy --enable-libudev \
   --enable-opengl --disable-vulkan --disable-libshaderc --disable-libplacebo \
   --enable-libass --enable-libopus --enable-libsoxr --enable-libfreetype --enable-libharfbuzz --enable-libfribidi \
-  --disable-ladspa --disable-lv2 --enable-librubberband --enable-alsa --disable-libpulse --enable-libjack \
+  --disable-ladspa --disable-lv2 --disable-librubberband --enable-alsa --disable-libpulse --enable-libjack \
   --enable-network --enable-gnutls --enable-asm --enable-inline-asm --enable-neon --enable-runtime-cpudetect \
   --enable-protocol='pipe,file,fd,tcp,udp,rtp,rtsp,tls,rtmp,hls,dash,srt,unix,cache,crypto,concat' \
   --enable-bsf='h264_metadata,h264_mp4toannexb,mpeg4_unpack_bframes,aac_adtstoasc,opus_metadata,extract_extradata,null' \
