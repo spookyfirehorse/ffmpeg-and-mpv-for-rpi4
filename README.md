@@ -1,5 +1,23 @@
 uname -r; ps -eLo pid,cls,rtprio,ni,comm | grep -E "pipewire|wireplumber"; pw-top -b -n 2 | tail -n 15
 
+sudo perf stat -e L1-dcache-loads,L1-dcache-load-misses,L1-icache-loads,L1-icache-load-misses,instructions,cycles -p $(pgrep ffmpeg) sleep 5
+
+
+perf stat -e L1-dcache-loads,L1-dcache-load-misses,L1-icache-loads,L1-icache-load-misses,instructions,cycles ffmpeg -f rawvideo -pix_fmt yuv420p -s 1280x720 -r 25 -i /dev/urandom -t 5 -c:v h264_v4l2m2m -f null -
+
+
+ Performance counter stats for process id '23133':
+
+       153.628.839      L1-dcache-loads                                                       
+         2.467.907      L1-dcache-load-misses            #    1,61% of all L1-dcache accesses 
+       342.734.610      L1-icache-loads                                                       
+         9.721.171      L1-icache-load-misses            #    2,84% of all L1-icache accesses 
+       444.977.693      instructions                     #    0,44  insn per cycle            
+     1.000.102.221      cycles                                                                
+
+       5,005362800 seconds time elapsed
+
+spook@lucy:~ $ 
 
 
 sorry for my bad english !!!
