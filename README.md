@@ -1,3 +1,6 @@
+spook@lucy:~ $ sudo perf stat -e L1-dcache-loads,L1-dcache-load-misses,L1-icache-loads,L1-icache-load-misses,instructions,cycles -p $(pgrep -d',' 'rpicam-vid|ffmpeg') sleep 5
+
+
 uname -r; ps -eLo pid,cls,rtprio,ni,comm | grep -E "pipewire|wireplumber"; pw-top -b -n 2 | tail -n 15
 
 sudo perf stat -e L1-dcache-loads,L1-dcache-load-misses,L1-icache-loads,L1-icache-load-misses,instructions,cycles -p $(pgrep ffmpeg) sleep 5
