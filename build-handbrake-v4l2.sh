@@ -122,9 +122,9 @@ echo "=== [5/6] Konfigurieren & Kompilieren ==="
 rm -rf build
 ./configure --enable-gtk --launch-jobs="$(nproc)" --launch
 
-#echo "=== [6/6] Installation nach /usr/local ==="
-#sudo make --directory=build install
-#sudo ldconfig
+echo "=== [6/6] Installation nach /usr/local ==="
+sudo make --directory=build install
+sudo ldconfig
 
 echo ""
 echo "=============================================================================="
