@@ -925,14 +925,40 @@ demuxer-readahead-secs=0
 
 
      PIPEWIRE_LATENCY="1024/48000" change PULSE_LATENCY_MSEC=21
-
-
-
-### rec 
-
 ```bash
-nano .config/mpv/mpv.conf
+#!/bin/bash
+echo performance | sudo tee /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+
+PIPEWIRE_LATENCY="1024/48000" \
+chrt -f 45 nice -n -11  taskset -c 3 \
+  rpicam-vid -t 0 -n --flush --inline --buffer-count 4  \
+    --width 1536 --height 864 --framerate 25 --contrast 1.2 --sharpness 1.5 --quality  70  \
+    --denoise cdn_off --shutter 20000  --tuning-file /usr/share/libcamera/ipa/rpi/vc4/imx708.json \
+    --autofocus-mode manual --autofocus-range normal --autofocus-window 0.25,0.25,0.5,0.5 \
+     --profile main --level 4.1  --intra 25  --gain 14  \
+    --libav-video-codec h264_v4l2m2m --libav-format mpegts --codec libav \
+    -b 1000000 -o - | \
+PIPEWIRE_LATENCY="1024/48000" \
+chrt -f 45 nice -n -11  taskset -c 2 \
+  ffmpeg -y  \
+    -fflags +nobuffer+flush_packets+igndts \
+    -use_wallclock_as_timestamps 1 \
+    -f mpegts   -i -   \
+    -isync 0 -f alsa  -i pipewire \
+    -c:v copy -copyts -start_at_zero \
+    -af "volume=5dB" \
+    -c:a libopus -b:a 64k -ar 48000 -ac 1 \
+    -vbr constrained -compression_level 10 -frame_duration 10 -application lowdelay \
+    -map 0:v:0 -map 1:a:0 \
+    -metadata title='moon' \
+    -f rtsp -rtsp_transport udp  -muxdelay 0 -flags +low_delay  \
+    -pkt_size 1316 -buffer_size 8096  \
+    rtsp://
 ```
+
+### rendering on rpi4 
+
+
 
 
 ```bash
