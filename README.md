@@ -388,7 +388,7 @@ libssl-dev libvulkan-dev libatomic1  vulkan-validationlayers  vulkan-tools \
 
 
 
-     git clone -b test/7.1.2/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git 
+     git clone -b test/7.1.5/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git 
 
      git clone -b pios/bookworm https://github.com/RPi-Distro/ffmpeg.git
 
@@ -399,15 +399,11 @@ libssl-dev libvulkan-dev libatomic1  vulkan-validationlayers  vulkan-tools \
 
 
 
-# chromium line to start
 
-```bash
-chromium-browser --ozone-platform=wayland --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan,SkiaGraphite --ignore-gpu-blocklist --enable-gpu-rasterization
-```
 # pi5 mit egl und vulkan disabled all libx264 all external stuff
 
 ```bash
-git clone -b test/7.1.2/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git ~/rpi-ffmpeg
+git clone -b test/7.1.5/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git ~/rpi-ffmpeg
 cd ~/rpi-ffmpeg || exit
 
 PKG_CONFIG_PATH="/usr/lib/aarch64-linux-gnu/pkgconfig" \
@@ -458,7 +454,7 @@ ls -l /usr/lib/aarch64-linux-gnu/libav* /usr/lib/aarch64-linux-gnu/libsw* /usr/l
 # pi4 mit egl und vulkan no external
 
 ```bash
-git clone -b test/7.1.2/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git ~/rpi-ffmpeg
+git clone -b test/7.1.5/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git ~/rpi-ffmpeg
 cd ~/rpi-ffmpeg 
 PKG_CONFIG_PATH="/usr/lib/aarch64-linux-gnu/pkgconfig" \
 ./configure --prefix=/usr \
@@ -525,7 +521,7 @@ cat << 'EOF' > bin/build-ffmpeg-final-rpi-3.sh
 sudo rm -rf ~/rpi-ffmpeg
 
 # Repository klonen
-git clone -b test/7.1.2/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git ~/rpi-ffmpeg
+git clone -b test/7.1.5/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git ~/rpi-ffmpeg
 cd ~/rpi-ffmpeg || exit
 
 TMPDIR=/home/spook/tmp PKG_CONFIG_PATH="/usr/lib/arm-linux-gnueabihf/pkgconfig" \
@@ -784,66 +780,6 @@ background=none
  ```
 
 
-```bash
-nano .config/mpv/shaders/FSR.glsl
-```
-```bash
-// FidelityFX Super Resolution v1.0.2 für mpv
-// Portiert von agyild
-
-//!PARAM SHARPENING
-//!TYPE float
-//!MINIMUM 0.0
-0.2
-
-//!HOOK LUMA
-//!BIND HOOKED
-//!SAVE EASUTEX
-//!DESC FidelityFX Super Resolution v1.0.2 (EASU)
-//!WHEN OUTPUT.w OUTPUT.h * LUMA.w LUMA.h * / 1.0 >
-
-vec4 hook() {
-    return HOOKED_tex(HOOKED_pos);
-}
-
-//!HOOK CANvAS
-//!BIND HOOKED
-//!BIND EASUTEX
-//!DESC FidelityFX Super Resolution v1.0.2 (RCAS)
-
-#define FSR_RCAS_LIMIT (0.25 - 1.0/16.0)
-
-vec4 hook() {
-    vec2 pos = HOOKED_pos;
-    vec2 size = HOOKED_size;
-
-    // RCAS Implementation
-    vec4 b = EASUTEX_texOff(pos, ivec2(0, -1));
-    vec4 d = EASUTEX_texOff(pos, ivec2(-1, 0));
-    vec4 e = EASUTEX_tex(pos);
-    vec4 f = EASUTEX_texOff(pos, ivec2(1, 0));
-    vec4 h = EASUTEX_texOff(pos, ivec2(0, 1));
-
-    float bL = dot(b.rgb, vec3(0.299, 0.587, 0.114));
-    float dL = dot(d.rgb, vec3(0.299, 0.587, 0.114));
-    float eL = dot(e.rgb, vec3(0.299, 0.587, 0.114));
-    float fL = dot(f.rgb, vec3(0.299, 0.587, 0.114));
-    float hL = dot(h.rgb, vec3(0.299, 0.587, 0.114));
-
-    float mnL = min(min(min(bL, dL), min(fL, hL)), eL);
-    float mxL = max(max(max(bL, dL), max(fL, hL)), eL);
-
-    float peak = 1.0 + (-1.0 * 4.0);
-    float lobe = max(-FSR_RCAS_LIMIT, min(mxL, 1.0-mnL)) * exp2(-SHARPENING);
-
-    vec4 color = (b + d + f + h) * lobe + e;
-    return color / (4.0 * lobe + 1.0);
-}
-
-```
-
-#################################
-
 
 # Mplayer
 
@@ -997,27 +933,67 @@ demuxer-readahead-secs=0
 ```bash
 nano .config/mpv/mpv.conf
 ```
+
+
 ```bash
+#!/bin/bash
 
-[convert]
+for file in "$@"; do
+  [ -f "$file" ] || continue
 
-#vf-add = scale=480:-2
-ovc = libx264
-ovcopts-add = preset=medium
-ovcopts-add = tune=fastdecode
-ovcopts-add = b=1M
-ovcopts-add = maxrate=1M,minrate=1M,bufsize=1M
-ovcopts-add = rc_init_occupancy=900k
-ovcopts-add = refs=2
-ovcopts-add = profile=main
-profile=enc-a-aac
-of=matroska
-framedrop=decoder
-#demuxer-lavf-o-add=fflags=+nobuffer+genpts
-container-fps-override=25
-no-correct-pts
-untimed
+  # Codec, Videohöhe und Pixel-Format sicher per CSV auslesen
+  IFS=',' read -r codec height pix_fmt < <(ffprobe -v error -select_streams v:0 \
+    -show_entries stream=codec_name,height,pix_fmt \
+    -of csv=p=0 "$file")
+
+  if [[ -z "$codec" || ! "$height" =~ ^[0-9]+$ ]]; then
+    echo "Überspringe $file (kein gültiger Videostream gefunden)."
+    continue
+  fi
+
+  decode_args=()
+  vf_args=()
+
+  # 1. Fall: 8-Bit HEVC und <= 1080p -> Exakter jc-kynesim Zero-Copy-Pfad
+  if [ "$codec" = "hevc" ] && [ "$pix_fmt" = "yuv420p" ] && [ "$height" -le 1080 ]; then
+    decode_args=(-no_cvt_hw -hwaccel drm -init_hw_device drm:,v4l2fmts=NC12 -c:v hevc)
+    echo "Konvertiere Zero-Copy auf RPi 4: $file (${height}p, Quelle: $codec, 8-Bit)..."
+
+  # 2. Fall: Übriges HEVC (> 1080p oder 10-Bit) -> Hardware-Decode + CPU-Filter
+  elif [ "$codec" = "hevc" ]; then
+    decode_args=(-hwaccel drm -hwaccel_device /dev/dri/renderD128 -c:v hevc)
+    if [ "$height" -gt 1080 ]; then
+      vf_args=(-vf "hwdownload,format=nv12,scale=-2:1080,format=yuv420p")
+      echo "Konvertiere & skaliere auf RPi 4: $file (${height}p -> 1080p, Quelle: $codec, $pix_fmt)..."
+    else
+      vf_args=(-vf "hwdownload,format=nv12,format=yuv420p")
+      echo "Konvertiere auf RPi 4: $file (${height}p, Quelle: $codec, $pix_fmt)..."
+    fi
+
+  # 3. Fall: H.264 & andere Codecs -> CPU-Decode (bei 8-Bit & <= 1080p ohne Filter)
+  else
+    if [ "$height" -gt 1080 ]; then
+      vf_args=(-vf "scale=-2:1080,format=yuv420p")
+      echo "Konvertiere & skaliere auf RPi 4: $file (${height}p -> 1080p, Quelle: $codec, $pix_fmt)..."
+    elif [ "$pix_fmt" != "yuv420p" ]; then
+      vf_args=(-vf "format=yuv420p")
+      echo "Konvertiere auf RPi 4: $file (${height}p, Quelle: $codec, $pix_fmt)..."
+    else
+      echo "Konvertiere auf RPi 4: $file (${height}p, Quelle: $codec, 8-Bit)..."
+    fi
+  fi
+
+  taskset -c 2,3 nice -n -11 ffmpeg -hide_banner -y \
+    "${decode_args[@]}" -fflags +genpts -i "$file" \
+    "${vf_args[@]}" \
+    -metadata title="$(basename "$file")" \
+    -map 0:v:0? -c:v h264_v4l2m2m -num_output_buffers 32 -num_capture_buffers 32 -flags +global_header -b:v 2.5M -maxrate 4M -bufsize 5M \
+    -map 0:a? -c:a libfdk_aac -b:a 128k \
+    -map 0:s? -c:s copy \
+    -f matroska "${file%.*}_rpi4.mkv"
+done
 ```
+
 
 
 ```bash
