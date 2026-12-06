@@ -400,7 +400,9 @@ libssl-dev libvulkan-dev libatomic1  vulkan-validationlayers  vulkan-tools \
 
 
 
-# pi5 mit egl und vulkan disabled all libx264 all external stuff
+# pi5 mit egl und vulkan 
+
+
 
 ```bash
 git clone -b test/7.1.5/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git ~/rpi-ffmpeg
@@ -674,7 +676,7 @@ chmod +x bin/build-ffmpeg-final-rpi-4.sh
 
 
 
-# pi3 mit egl no vulkan disable external
+# pi3  egl minnimal best for headless and streaming
 
 ```bash
 
