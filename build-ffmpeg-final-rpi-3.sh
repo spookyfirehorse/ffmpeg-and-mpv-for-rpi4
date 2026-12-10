@@ -219,3 +219,43 @@ sudo make install
 
 
 
+letzter test xdisabled und sonst noch einiges
+
+
+./configure \
+  --prefix=/usr \
+  --libdir=/usr/lib/arm-linux-gnueabihf \
+  --incdir=/usr/include/arm-linux-gnueabihf \
+  --extra-version=ultra-pi3-cam-headless \
+  --arch=arm --target-os=linux --cpu=cortex-a53 \
+  --extra-cflags='-I/usr/include/libdrm -I/usr/include/gbm -mcpu=cortex-a53 -mtune=cortex-a53 -mfpu=neon-fp-armv8 -mfloat-abi=hard -O3 -fomit-frame-pointer -pipe -ftree-vectorize -Wno-stringop-overflow' \
+  --extra-ldflags='-lgbm -ldrm -Wl,-O3 -Wl,--hash-style=gnu -Wl,--as-needed -latomic' \
+  --disable-everything \
+  --disable-hwaccels \
+  --enable-ffmpeg --enable-ffprobe --disable-ffplay \
+  --enable-shared --disable-static \
+  --disable-debug --enable-stripping --enable-libsrt \
+  --disable-hardcoded-tables --enable-pic --enable-pthreads \
+  --enable-gpl --enable-version3 --disable-nonfree --enable-lto \
+  --enable-avcodec --enable-avformat --enable-avfilter --enable-swresample --enable-swscale --enable-avdevice \
+  --enable-v4l2-m2m --enable-libdrm --enable-libudev \
+  --disable-opengl --disable-epoxy --disable-xlib --disable-vulkan --disable-libshaderc --disable-libplacebo \
+  --disable-libass --enable-libfreetype --enable-libharfbuzz --enable-libfribidi \
+  --enable-libopus --enable-libsoxr \
+  --disable-ladspa --disable-lv2 --disable-librubberband --enable-alsa --disable-libpulse --disable-libjack \
+  --enable-network --enable-gnutls --enable-asm --enable-inline-asm --enable-neon --enable-runtime-cpudetect \
+  --enable-protocol='http,https,pipe,file,fd,tcp,udp,rtp,rtsp,tls,rtmp,hls,dash,srt,unix,cache,crypto,concat' \
+  --enable-bsf='h264_metadata,h264_mp4toannexb,mpeg4_unpack_bframes,aac_adtstoasc,opus_metadata,extract_extradata,null' \
+  --enable-filter='drawtext,silenceremove,atempo,realtime,latency,deinterlace_v4l2m2m,scale_v4l2m2m,format,scale,fps,setdar,settb,setpts,asettb,asetpts,concat,aresample,aformat,volume,loudnorm' \
+  --enable-decoder='mjpegb,mjpeg,png,h263_v4l2m2m,h264_v4l2m2m,mpeg4_v4l2m2m,h264,opus,aac,ac3,eac3,mpegaudio,flac,vorbis,pcm_s16le,pcm_s24le,pcm_s32le,rawvideo,adpcm_ms,adpcm_ima_wav' \
+  --enable-encoder='mjpeg,png,h263_v4l2m2m,h264_v4l2m2m,aac,libopus,flac,pcm_s16le,pcm_s24le,pcm_s32le,rawvideo' \
+  --enable-demuxer='matroska,mpegts,mov,flac,wav,ogg,aac,avi,h264,rtsp,sdp,rtp,rtmp,hls,dash,mjpeg,image2,concat,rawvideo' \
+  --enable-muxer='image2,image2pipe,yuv4mpegpipe,adts,matroska,mp4,mov,flac,wav,opus,ogg,rtp,rtmp,rtsp,hls,dash,mpegts,rawvideo,null' \
+  --enable-parser='png,ac3,eac3,h264,mjpeg,mpegvideo,mpeg4video,mpegaudio,aac,opus,flac,vorbis,h263' \
+  --enable-indev='v4l2,alsa,lavfi' \
+  --enable-outdev='v4l2,alsa' \
+  --disable-libdav1d --disable-libaom --disable-librav1e --disable-libsvtav1 \
+  --disable-doc --disable-htmlpages --disable-manpages --disable-podpages --disable-txtpages \
+  --disable-sdl2 --disable-sndio --disable-libx264 --disable-libx265 --disable-indev='pulse,oss,jack' --disable-outdev='sdl,pulse,xv,oss,opengl,jack' \
+  --disable-amf --disable-vdpau --disable-vaapi --disable-cuda-llvm --disable-ffnvcodec --disable-cuvid --disable-nvenc --disable-nvdec --disable-libnpp --disable-cuda --disable-cuda-nvcc --disable-omx --disable-omx-rpi --disable-mmal
+
