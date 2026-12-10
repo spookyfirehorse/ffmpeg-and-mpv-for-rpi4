@@ -405,7 +405,7 @@ libssl-dev libvulkan-dev libatomic1  vulkan-validationlayers  vulkan-tools \
 
 
 ```bash
-git clone -b test/7.1.5/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git ~/rpi-ffmpeg
+git clone -b test/7.1.6/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git ~/rpi-ffmpeg
 cd ~/rpi-ffmpeg || exit
 
 PKG_CONFIG_PATH="/usr/lib/aarch64-linux-gnu/pkgconfig" \
@@ -539,7 +539,7 @@ ls -l /usr/lib/aarch64-linux-gnu/libav* /usr/lib/aarch64-linux-gnu/libsw* /usr/l
 # pi4 mit egl und vulkan no external
 
 ```bash
-git clone -b test/7.1.5/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git ~/rpi-ffmpeg
+git clone -b test/7.1.6/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git ~/rpi-ffmpeg
 cd ~/rpi-ffmpeg 
 PKG_CONFIG_PATH="/usr/lib/aarch64-linux-gnu/pkgconfig" \
 ./configure \
@@ -691,7 +691,7 @@ cat << 'EOF' > bin/build-ffmpeg-final-rpi-3.sh
 sudo rm -rf ~/rpi-ffmpeg
 
 # Repository klonen
-git clone -b test/7.1.5/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git ~/rpi-ffmpeg
+git clone -b test/7.1.6/main --depth 1 https://github.com/jc-kynesim/rpi-ffmpeg.git ~/rpi-ffmpeg
 cd ~/rpi-ffmpeg || exit
 
 TMPDIR=/home/spook/tmp PKG_CONFIG_PATH="/usr/lib/arm-linux-gnueabihf/pkgconfig" \
